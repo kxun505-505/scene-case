@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>SCENE CASE · Case 01</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- 来电 -->
+  <section id="call" class="scr show">
+    <div class="call-bg"></div>
+    <div class="call-top">
+      <div class="call-ava crop" data-img="char-jo" data-cx=".165" data-cy=".3" data-f=".2"></div>
+      <div class="call-name">Det. Jo Reyes</div>
+      <div class="call-sub">Miami Beach PD · mobile</div>
+    </div>
+    <div class="call-slide" id="slide">
+      <div class="call-shine"></div>
+      <div class="call-knob" id="knob"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
+    </div>
+  </section>
+
+  <!-- 剧：静帧 + 慢推 -->
+  <section id="film" class="scr">
+    <div class="stage" id="filmStage">
+      <img id="filmImg" alt="">
+      <div class="focus" id="focus"><img id="focusImg" alt=""></div>
+    </div>
+    <div class="doors" id="doors"><i></i><i></i></div>
+    <div class="note" id="note">
+      <div class="note-thumb" id="noteThumb"></div>
+      <div class="note-txt"><b>Jo Reyes</b><span>Photo</span></div>
+    </div>
+  </section>
+
+  <!-- 搜证：断电 + 手电 -->
+  <section id="search" class="scr">
+    <div class="stage" id="searchStage">
+      <img class="lit" src="img/s4-living.jpg" alt="">
+      <img class="dark" src="img/s5-dark.jpg" alt="">
+      <div class="beam" id="beam"><img src="img/s4-living.jpg" alt=""></div>
+      <div id="markers"></div>
+    </div>
+    <div class="vf" id="vf"><i></i><i></i><i></i><i></i></div>
+    <div class="vf-dot" id="vfDot"></div>
+  </section>
+
+  <!-- 拼手机 -->
+  <section id="phone" class="scr">
+    <div class="stage" id="phoneStage"><img src="img/s7-phone.jpg" alt=""></div>
+    <div class="ph-body" id="phBody">
+      <div class="ph-screen" id="phScreen">
+        <div class="ph-lit" id="phLit">
+          <div class="ph-time">23:41</div>
+          <div class="ph-date">Saturday, August 29</div>
+          <div class="ph-msg"><b>Dean</b><span>It's over. Come get your things tonight. Don't come back.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案情板 -->
+  <section id="board" class="scr">
+    <div class="stage" id="boardStage">
+      <img src="img/s8-board.jpg" alt="">
+      <svg class="strings" id="strings"></svg>
+      <div class="pol suspect" id="pRuby" style="left:14%;top:22%"><div class="crop" data-img="char-ruby" data-cx=".165" data-cy=".3" data-f=".22"></div></div>
+      <div class="pol suspect" id="pWalter" style="left:58%;top:22%"><div class="crop" data-img="char-walter" data-cx=".165" data-cy=".3" data-f=".22"></div></div>
+      <div id="evid"></div>
+    </div>
+  </section>
+
+  <!-- 结尾 + 登录占位 -->
+  <section id="end" class="scr">
+    <div class="end-bg"></div>
+    <div class="end-box" id="endBox">
+      <div class="end-case">CASE 01</div>
+      <div class="end-title">RED HEEL</div>
+      <div class="end-stamp">OPEN</div>
+    </div>
+    <div class="sheet" id="sheet">
+      <h3>Save your case file</h3>
+      <p>Keep your evidence and pick up on any device.</p>
+      <button class="sb apple">Continue with Apple</button>
+      <button class="sb">Continue with Google</button>
+      <button class="sb later" id="later">Later</button>
+    </div>
+    <div class="soon" id="soon">
+      <div>Case 02 · coming soon</div>
+      <button class="sb later" id="replay">Play again</button>
+    </div>
+  </section>
+
+  <div class="sub" id="sub"><div class="who" id="subWho"></div><div class="line" id="subLine"></div></div>
+  <button class="skip" id="skip">Skip</button>
+  <div class="flash" id="flash"></div>
+  <div class="diag" id="diag"></div>
+</div>
+<script src="game.js?v=1"></script>
+</body>
+</html>
