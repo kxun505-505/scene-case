@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
 <title>SCENE CASE · Case 01</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div id="app">
@@ -25,11 +25,13 @@
     </div>
   </section>
 
-  <!-- 剧：静帧 + 慢推 -->
+  <!-- 剧：Wan 视频片段，底下垫同一张首帧静帧（视频没加载出来时就看静帧） -->
   <section id="film" class="scr">
     <div class="stage" id="filmStage">
       <img id="filmImg" alt="">
       <div class="focus" id="focus"><img id="focusImg" alt=""></div>
+      <video id="filmVid" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
+      <div class="vig" id="vig"></div>
     </div>
     <div class="doors" id="doors"><i></i><i></i></div>
     <div class="note" id="note">
@@ -101,6 +103,6 @@
   <div class="flash" id="flash"></div>
   <div class="diag" id="diag"></div>
 </div>
-<script src="game.js?v=1"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>

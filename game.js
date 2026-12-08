@@ -111,7 +111,7 @@ function doSkip() { skipping = true; [...waiters].forEach(f => f()); }
 $('#skip').addEventListener('pointerdown', e => { e.stopPropagation(); doSkip(); });
 async function drama(fn) {   // 剧情段：可跳过
   skipping = false; $('#skip').classList.add('on');
-  try { await fn(); } finally { $('#skip').classList.remove('on'); skipping = false; hideSub(); }
+  try { await fn(); } finally { if (skipping) vid.pause(); $('#skip').classList.remove('on'); skipping = false; hideSub(); }
 }
 
 /* ---------- 字幕：CASE TYPE ---------- */
@@ -160,7 +160,7 @@ addEventListener('resize', () => { document.querySelectorAll('.stage').forEach(s
 /* ---------- 剧：静帧 + 慢推镜头（Seedance 片段到位前的替身） ---------- */
 const film = $('#film'), filmStage = $('#filmStage'), filmImg = $('#filmImg'), focusImg = $('#focusImg');
 function shot(key, { k0 = 1, k1 = 1.12, dur = 7, ox = '50%', oy = '50%' } = {}) {
-  film.classList.remove('slow', 'freeze');
+  film.classList.remove('slow', 'freeze', 'vid'); vid.pause(); clipT.name = '';
   filmImg.src = focusImg.src = `img/${key}.jpg`;
   // 慢推放在容器上，图本身不动（WebKit 里正在动画的图上遮罩会失效）
   const im = filmStage; im.classList.remove('kb'); void im.offsetWidth;
@@ -169,8 +169,47 @@ function shot(key, { k0 = 1, k1 = 1.12, dur = 7, ox = '50%', oy = '50%' } = {}) 
   im.classList.add('kb');
 }
 function setFocus(p) {
-  const f = $('#focus'); f.style.setProperty('--fx', p.x * 100 + '%'); f.style.setProperty('--fy', p.y * 100 + '%');
-  f.style.setProperty('--fr', p.r * filmStage._w * .55 + 'px');
+  for (const f of [$('#focus'), $('#vig')]) {
+    f.style.setProperty('--fx', p.x * 100 + '%'); f.style.setProperty('--fy', p.y * 100 + '%');
+    f.style.setProperty('--fr', p.r * filmStage._w * .55 + 'px');
+  }
+}
+
+/* ---------- 剧：Wan 视频片段 ----------
+   静帧垫底，视频真正开始播放（playing）才盖上去；视频出错就一直看静帧，流程照走。
+   字幕按视频的播放进度出（at），视频卡住就等，没视频就按墙钟时间。
+   声音：碰屏幕之前只能静音自动播放；滑动接听那一下（手势里）直接起 V1，之后的片段都能带声音。 */
+const vid = $('#filmVid');
+const CLIPS = ['v0-desk', 'v1-jo-car', 'v2-tower', 'v3-ruby-elevator', 'v4-ruby-hand'];
+const blobs = {};
+let vidSound = false;
+const clipT = { name: '', t0: 0, ok: false, play: false };
+function clip(name, { loop = false, play = true } = {}) {
+  film.classList.remove('vid'); Object.assign(clipT, { name, t0: performance.now(), ok: false, play });
+  vid.loop = loop; vid.src = blobs[name] || `vid/${name}.mp4`; vid.dataset.name = name;
+  if (play) vplay(); else vid.load();
+}
+function vplay() {
+  clipT.t0 = performance.now(); clipT.play = true; vid.muted = !vidSound;
+  const p = vid.play();
+  if (p) p.catch(() => { if (!vid.muted) { vid.muted = true; vid.play().catch(() => {}); } });
+}
+vid.addEventListener('playing', () => { if (vid.dataset.name === clipT.name) { clipT.ok = true; film.classList.add('vid'); } });
+vid.addEventListener('error', () => {   // blob 放不了就退回网络地址；网络也不行就留在静帧
+  const n = vid.dataset.name;
+  if (n && blobs[n] && vid.src === blobs[n]) { delete blobs[n]; vid.src = `vid/${n}.mp4`; if (clipT.play) vplay(); else vid.load(); }
+  else film.classList.remove('vid');
+});
+function vt() {   // 当前片段播到第几秒
+  const wall = (performance.now() - clipT.t0) / 1000;
+  return clipT.ok ? (vid.ended ? 99 : Math.max(vid.currentTime, wall - 4)) : wall;
+}
+async function at(t, stop) { while (!skipping && !(stop && stop()) && vt() < t) await sleep(40); }
+addEventListener('pointerdown', () => { vidSound = true; if (vid.muted && !vid.paused) vid.muted = false; }, true);
+/* 后面几段先整段下载成 blob，播的时候不用等网络 */
+function preloadClips() {
+  CLIPS.slice(1).reduce((p, n) => p.then(() => fetch(`vid/${n}.mp4`).then(r => r.ok ? r.blob() : null)
+    .then(b => { if (b) blobs[n] = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); }).catch(() => {})), Promise.resolve());
 }
 /* 等玩家点画面里的某处（stage 比例坐标）。timeout 到了返回 false */
 function tapAt(stage, p, timeout = 0) {
@@ -186,9 +225,20 @@ function tapAt(stage, p, timeout = 0) {
   });
 }
 
+/* ---------- 0. 夜班办公桌：手机在桌上震，手伸过去拿起来（V0）。点任意处直接拿起 ---------- */
+async function sceneDesk() {
+  show('film', { cut: true }); fit(filmStage); shot('s0-desk', { k0: 1, k1: 1 }); mark('load');
+  clip('v0-desk'); preloadClips();
+  try { navigator.vibrate && navigator.vibrate([300, 700, 300]); } catch (e) {}
+  let tapped = false; const tap = () => { tapped = true; mark('deskTap'); };
+  app.addEventListener('pointerdown', tap, { once: true });
+  await at(3.85, () => tapped);
+  app.removeEventListener('pointerdown', tap);
+}
+
 /* ---------- 1. 来电 ---------- */
 async function sceneCall() {
-  show('call', { cut: true }); const call = $('#call'); call.classList.add('ring'); mark('load');
+  show('call', { cut: cur !== 'film' }); const call = $('#call'); call.classList.add('ring'); mark('load'); vid.pause();
   let ringing = true;
   const ring = () => { if (!ringing) return; A.ring(); try { navigator.vibrate && navigator.vibrate([350, 150, 350]); } catch (e) {} };
   ring(); const iv = setInterval(ring, 1600);
@@ -200,7 +250,11 @@ async function sceneCall() {
     const move = e => { if (!on) return; dx = Math.min(Math.max(e.clientX - x0, 0), max()); knob.style.transform = `translateX(${dx}px)`; };
     const up = () => {
       if (!on) return; on = false;
-      if (dx > max() * .7) { knob.classList.add('back'); knob.style.transform = `translateX(${max()}px)`; slide.removeEventListener('pointerdown', down); res(); return; }
+      if (dx > max() * .7) {
+        knob.classList.add('back'); knob.style.transform = `translateX(${max()}px)`; slide.removeEventListener('pointerdown', down);
+        vidSound = true; shot('s1-jo-car', { k0: 1, k1: 1 }); clip('v1-jo-car');   // 在手势里起 V1：iOS 才肯带声音放
+        res(); return;
+      }
       knob.classList.add('back'); knob.style.transform = ''; dx = 0;
       setTimeout(() => knob.classList.remove('drag', 'back'), 380);
     };
@@ -213,12 +267,14 @@ async function sceneCall() {
 
 /* ---------- 2. Jo 在车里 ---------- */
 async function sceneJo() {
-  show('film'); fit(filmStage); shot('s1-jo-car', { k0: 1.04, k1: 1.16, dur: 9, ox: '38%', oy: '32%' }); A.rain(.1);
-  await drama(async () => {
-    await sleep(600);
-    await say('Jo', 'Sorry to wake you. We have a body.');
-    await say('Jo', 'Marisol Tower, Collins Avenue. The penthouse.');
-    await say('Jo', 'Sending you a photo.', { hold: 500 });
+  show('film'); fit(filmStage);
+  if (clipT.name !== 'v1-jo-car') { shot('s1-jo-car', { k0: 1, k1: 1 }); clip('v1-jo-car'); }
+  A.rain(.03);
+  await drama(async () => {   // 台词时间对着 V1 里 Jo 开口的位置
+    await at(.2);  await say('Jo', 'Sorry to wake you. We have a body.', { hold: 0 });
+    await at(3.0); await say('Jo', 'Marisol Tower, Collins Avenue. The penthouse.', { hold: 0 });
+    await at(6.7); await say('Jo', 'Sending you a photo.', { hold: 0 });
+    await at(7.9);
   });
 }
 
@@ -231,7 +287,7 @@ async function scenePhoto() {
   await new Promise(r => note.addEventListener('pointerdown', r, { once: true }));
   clearInterval(nudge); mark('photo'); A.click();
   note.classList.add('grow');
-  shot('s2-tower', { k0: 1, k1: 1.18, dur: 5, ox: '55%', oy: '25%' });
+  shot('s2-tower', { k0: 1, k1: 1 }); clip('v2-tower');
   setTimeout(() => note.classList.remove('on', 'grow', 'nudge'), 600);
 }
 
@@ -239,13 +295,15 @@ async function scenePhoto() {
 async function sceneTower() {
   const doors = $('#doors');
   await drama(async () => {
-    A.siren(); await sleep(1900);
+    if (!clipT.ok) A.siren();          // V2 自带警笛
+    await at(3.7);                     // V2 放完
     doors.classList.remove('open'); doors.style.display = 'block';
-    shot('s3-ruby-elevator', { k0: 1.08, k1: 1.0, dur: 4, ox: '50%', oy: '40%' });
+    shot('s3-ruby-elevator', { k0: 1, k1: 1 }); clip('v3-ruby-elevator', { play: false });
     A.ding(); await sleep(800);
-    doors.classList.add('open'); await sleep(1000);
-    await say('Ruby', 'Help me! Somebody broke in—', { hold: 600 });
-    await say('Ruby', 'He shot Dean! He shot him!', { hold: 900 });
+    doors.classList.add('open'); await sleep(450); if (!skipping) vplay();
+    await at(.35); await say('Ruby', 'Help me! Somebody broke in—', { hold: 0 });
+    await at(2.6); await say('Ruby', 'He shot Dean! He shot him!', { hold: 0 });
+    await at(4.9);
   });
   doors.style.display = 'none'; doors.classList.remove('open');
 }
@@ -253,11 +311,12 @@ async function sceneTower() {
 /* ---------- 5. Ruby 伸手捡珍珠：慢动作 + 对焦，点她的手 ---------- */
 async function sceneHand() {
   shot('s3b-ruby-hand', { k0: 1.02, k1: 1.1, dur: 6, ox: HAND.x * 100 + '%', oy: HAND.y * 100 + '%' });
+  clip('v4-ruby-hand', { loop: true });   // 慢动作来回循环，没有声轨，心跳用 WebAudio
   setFocus(HAND); A.rain(.05);
   await sleep(120); film.classList.add('slow'); mark('hand');
   const hb = setInterval(() => A.heart(), 900); A.heart();
   const hit = await tapAt(filmStage, HAND, 3000);
-  clearInterval(hb); film.classList.add('freeze'); A.rain(.1);
+  clearInterval(hb); film.classList.add('freeze'); vid.pause(); A.rain(.1);
   if (hit) { A.snap(); mark('handTap'); } else mark('handTimeout');
   await drama(async () => {
     if (hit) {
@@ -546,10 +605,11 @@ async function sceneEnd() {
   $('#replay').onclick = () => location.href = location.pathname + (Q.has('diag') ? '?diag' : '');
 }
 
-window.__dbg = { HAND, BOOTS, CLUES, S, sStage, filmStage, found };   // 给自动试玩脚本用
+window.__dbg = { HAND, BOOTS, CLUES, S, sStage, filmStage, found }; window.__clip = clipT; window.__blobs = blobs;   // 给自动试玩脚本用
 
 /* ---------- 流程 ---------- */
 const FLOW = [
+  ['desk', sceneDesk],
   ['call', sceneCall], ['jo', sceneJo], ['photo', scenePhoto], ['tower', sceneTower], ['hand', sceneHand],
   ['search', sceneSearch1], ['walter', sceneWalter], ['search2', sceneSearch2], ['phone', scenePhone], ['board', sceneBoard], ['end', sceneEnd],
 ];

@@ -5,12 +5,19 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'tools/shots'));
 const ENGINE = process.argv[3] || 'webkit';
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.ttf': 'font/ttf' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png', '.ttf': 'font/ttf', '.mp4': 'video/mp4' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
   const f = path.join(ROOT, u === '/' ? '/index.html' : u);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('no'); }
-  res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' });
+  const type = MIME[path.extname(f)] || 'application/octet-stream', size = fs.statSync(f).size;
+  const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');   // WebKit 放视频要支持 Range
+  if (m) {
+    const a = m[1] ? +m[1] : size - +m[2], b = m[1] && m[2] ? +m[2] : size - 1;
+    res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${a}-${b}/${size}`, 'content-length': b - a + 1 });
+    return fs.createReadStream(f, { start: a, end: b }).pipe(res);
+  }
+  res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size });
   fs.createReadStream(f).pipe(res);
 });
 const pw = require('playwright');
@@ -30,15 +37,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const markSeen = k => p.waitForFunction(k => k in window.__marks, k, { timeout: 60000 });
   const drag = async (x0, y0, x1, y1, steps = 14) => { await p.mouse.move(x0, y0); await p.mouse.down(); for (let i = 1; i <= steps; i++) { await p.mouse.move(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps); await sleep(16); } await p.mouse.up(); };
 
-  await p.goto(url, { waitUntil: 'load' }); await sleep(900); await shot('01-call');
+  await p.goto(url, { waitUntil: 'load' }); await sleep(1500); await shot('00-desk');
+  await p.waitForFunction(() => window.__scene === 'call', null, { timeout: 15000 }); await sleep(700); await shot('01-call');
   const k = await p.locator('#knob').boundingBox();
   await drag(k.x + 30, k.y + 30, k.x + 290, k.y + 30);
   await scene('jo'); await sleep(2600); await shot('02-jo');
+  console.log('vid', await p.evaluate(() => ({ name: __clip.name, ok: __clip.ok, t: document.querySelector('#filmVid').currentTime.toFixed(2), muted: document.querySelector('#filmVid').muted })));
   await scene('photo'); await sleep(900); await shot('03-note');
   await p.locator('#note').click();
-  await scene('tower'); await sleep(5200); await shot('04-ruby');
+  await scene('tower'); await sleep(2000); await shot('03b-tower'); await sleep(4200); await shot('04-ruby');
+  console.log('vid', await p.evaluate(() => ({ name: __clip.name, ok: __clip.ok, t: document.querySelector('#filmVid').currentTime.toFixed(2), blobs: Object.keys(__blobs) })));
   await p.locator('#skip').click({ force: true });           // 试一下跳过
   await scene('hand'); await sleep(1300); await shot('05-hand');
+  console.log('vid', await p.evaluate(() => ({ name: __clip.name, ok: __clip.ok, t: document.querySelector('#filmVid').currentTime.toFixed(2) })));
   const hp = await p.evaluate(() => { const { HAND, filmStage: s } = __dbg; return [s._x + HAND.x * s._w, s._y + HAND.y * s._h]; });
   await p.mouse.click(hp[0], hp[1]);
   await scene('search'); await markSeen('torch'); await sleep(2600); await shot('06-torch');
