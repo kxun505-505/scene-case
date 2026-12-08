@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#000000">
 <title>SCENE CASE · Case 01</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="app">
@@ -16,7 +16,8 @@
     <div class="stage" id="filmStage">
       <img id="filmImg" alt="">
       <!-- 第一屏：只有桌上的手机在震（同一张图裁出手机那一块，单独抖） -->
-      <div class="pbuzz" id="pbuzz"><img src="img/s0-desk.jpg" alt=""></div><div class="pglow"></div>
+      <div class="pbuzz" id="pbuzz"><img src="img/s0-desk-call.jpg" alt=""></div><div class="pglow"></div>
+      <canvas class="rain" id="rain"></canvas>
       <div class="focus" id="focus"><img id="focusImg" alt=""></div>
       <video id="filmVid" playsinline webkit-playsinline muted preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
       <div class="vig" id="vig"></div>
@@ -100,6 +101,6 @@
   <div class="flash" id="flash"></div>
   <div class="diag" id="diag"></div>
 </div>
-<script src="game.js?v=4b"></script>
+<script src="game.js?v=5"></script>
 </body>
 </html>

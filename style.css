@@ -18,8 +18,9 @@ img { -webkit-user-drag: none; pointer-events: none; }
 .stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .crop { background-repeat: no-repeat; }
 
-/* ---------- 来电：贴在 V0 最后一帧的手机屏幕里（尺寸全用 --u = 画面宽度的 1%） ---------- */
-.pcall { position: absolute; left: 29.6%; top: 27.5%; width: 36.9%; height: 42.4%; border-radius: calc(var(--u) * 3.2); overflow: hidden;
+/* ---------- 来电：贴在 V0 手机屏幕里 ---------- */
+/* 设计尺寸 600×1276（手机屏幕的比例），用 matrix3d 贴到视频里手机屏幕的四个角上；V0 视频里烧进去的来电画面也是用这一份截图做的 */
+.pcall { --u: 16.26px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; position: absolute; left: 0; top: 0; width: 600px; height: 1276px; transform-origin: 0 0; border-radius: calc(var(--u) * 4.5); overflow: hidden;
   display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--u) * 5);
   background: linear-gradient(180deg, #2b3340, #10141b); color: #fff; opacity: 0; visibility: hidden; transition: opacity .35s; touch-action: none; }
 .pcall.on { opacity: 1; visibility: visible; }
@@ -57,6 +58,10 @@ img { -webkit-user-drag: none; pointer-events: none; }
   11%, 73% { transform: scale(1.025) translate(calc(var(--u) * .3), calc(var(--u) * .1)) rotate(.5deg); }
   14%, 76% { transform: scale(1.025) translate(calc(var(--u) * -.2), calc(var(--u) * -.1)) rotate(-.3deg); }
   17%, 79% { transform: scale(1.025) translate(calc(var(--u) * .15), 0) rotate(.2deg); } }
+/* 首帧静止的时候，窗外的雨也要在动（game.js 里画的雨丝），只盖在窗户那一块 */
+.rain { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; mix-blend-mode: screen;
+  clip-path: polygon(22% 9.5%, 100% 3.5%, 100% 27.5%, 22% 27.5%); }
+#film.buzz .rain { display: block; }
 @keyframes pglow { 0%, 20%, 62%, 82%, 100% { opacity: .3; } 6%, 68% { opacity: 1; } }
 
 /* ---------- 剧 ---------- */

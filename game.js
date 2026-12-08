@@ -155,7 +155,7 @@ function show(id, { cut = false } = {}) {
 addEventListener('resize', () => { document.querySelectorAll('.stage').forEach(s => fit(s, s._pan ?? .5)); cropAll(); });
 
 /* 预载 */
-['s1-jo-car', 's2-tower', 's3-ruby-elevator', 's3b-ruby-hand', 's4-living', 's5-dark', 's6-walter', 's7-phone', 's8-board', 'char-jo', 'char-ruby', 'char-walter']
+['s0-desk-end', 's1-jo-car', 's2-tower', 's3-ruby-elevator', 's3b-ruby-hand', 's4-living', 's5-dark', 's6-walter', 's7-phone', 's8-board', 'char-jo', 'char-ruby', 'char-walter']
   .forEach(k => { const i = new Image(); i.src = `img/${k}.jpg`; });
 
 /* ---------- 剧：静帧 + 慢推镜头（Seedance 片段到位前的替身） ---------- */
@@ -226,23 +226,63 @@ function tapAt(stage, p, timeout = 0) {
   });
 }
 
-/* ---------- 0. 夜班办公桌：停在第一帧，手机一直震；玩家点一下，V0 带声音开播（手势里放，iOS 才肯出声） ---------- */
+/* ---------- 0. 夜班办公桌：首帧手机已经显示 Jo 的来电，只有手机在震。
+   玩家点一下，马上拿起手机（V0 带声音，手势里放 iOS 才肯出声）；不点，2 秒后自己拿起（静音播，之后第一次碰屏幕再出声） ---------- */
+function rainFx() {   // 窗户上的雨丝：斜着往下落，跑到 film 没有 buzz 为止
+  const c = $('#rain'), g = c.getContext('2d'), drops = [];
+  const size = () => { c.width = filmStage._w; c.height = filmStage._h; };
+  size(); for (let i = 0; i < 160; i++) drops.push({ x: Math.random(), y: Math.random() * .3, v: .5 + Math.random() * .7, l: .008 + Math.random() * .014, a: .12 + Math.random() * .25 });
+  let t0 = performance.now();
+  const step = t => {
+    if (!film.classList.contains('buzz')) { g.clearRect(0, 0, c.width, c.height); return; }
+    if (c.width !== Math.round(filmStage._w)) size();
+    const dt = Math.min(.05, (t - t0) / 1000); t0 = t; const W = c.width, H = c.height;
+    g.clearRect(0, 0, W, H); g.lineCap = 'round';
+    for (const d of drops) {
+      d.y += d.v * dt * .5; d.x -= d.v * dt * .04; if (d.y > .29) { d.y = .02 + Math.random() * .04; d.x = .2 + Math.random() * .82; }
+      g.strokeStyle = `rgba(215,228,255,${d.a})`; g.lineWidth = Math.max(1, W / 500);
+      g.beginPath(); g.moveTo(d.x * W, d.y * H); g.lineTo((d.x + d.l * .12) * W, (d.y - d.l) * H); g.stroke();
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 async function sceneDesk() {
-  show('film', { cut: true }); fit(filmStage); shot('s0-desk', { k0: 1, k1: 1 }); mark('load');
+  show('film', { cut: true }); fit(filmStage); shot('s0-desk-call', { k0: 1, k1: 1 }); mark('load');
   clip('v0-desk', { play: false }); preloadClips();
-  film.classList.add('buzz');
+  film.classList.add('buzz'); rainFx();
   const vib = () => { try { navigator.vibrate && navigator.vibrate([300, 700, 300]); } catch (e) {} };
   vib(); const iv = setInterval(vib, 1600);
-  await new Promise(res => app.addEventListener('pointerdown', res, { once: true }));
-  clearInterval(iv); film.classList.remove('buzz'); mark('deskTap');
+  const tapped = await new Promise(res => {
+    const on = () => { clearTimeout(t); res(true); }, t = setTimeout(() => { app.removeEventListener('pointerdown', on); res(false); }, 2000);
+    app.addEventListener('pointerdown', on, { once: true });
+  });
+  clearInterval(iv); film.classList.remove('buzz'); mark(tapped ? 'deskTap' : 'deskAuto');
   try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
-  A.init(); vidSound = true; vplay();
+  if (tapped) { A.init(); vidSound = true; }
+  vplay();
 }
 
-/* ---------- 1. 来电：V0 播完停在最后一帧，来电界面贴进手机屏幕里，在屏幕上滑动接听 ---------- */
+/* ---------- 1. 来电：V0 播完停在最后一帧，来电界面贴进手机屏幕里（按屏幕四个角做透视），在屏幕上滑动接听 ---------- */
+/* V0 最后一帧手机屏幕的四个角（占视频宽、高的比例；左上 右上 右下 左下），tools 里的 composite.js 逐帧量出来的 */
+const V0_END = [[0.0912, 0.1725], [0.6376, 0.1234], [0.9211, 0.8223], [0.3575, 0.892]];
+function quadCSS(w, ht, q) {   // 把 w×h 的矩形贴到四边形 q（像素）上的 matrix3d
+  const src = [[0, 0], [w, 0], [w, ht], [0, ht]], A = [], B = [];
+  for (let i = 0; i < 4; i++) { const [u, v] = src[i], [x, y] = q[i]; A.push([u, v, 1, 0, 0, 0, -u * x, -v * x]); B.push(x); A.push([0, 0, 0, u, v, 1, -u * y, -v * y]); B.push(y); }
+  for (let c = 0; c < 8; c++) {
+    let m = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+    [A[c], A[m]] = [A[m], A[c]]; [B[c], B[m]] = [B[m], B[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; B[r] -= f * B[c]; }
+  }
+  const h = B.map((b, i) => b / A[i][i]);
+  return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`;
+}
+function placeCall() { $('#pcall').style.transform = quadCSS(600, 1276, V0_END.map(([x, y]) => [x * filmStage._w, y * filmStage._h])); }
 async function sceneCall() {
   fit(filmStage);
-  await new Promise(res => { const t = setInterval(() => { if (vid.ended || vt() >= 4.95 || (!clipT.ok && vt() > 7)) { clearInterval(t); res(); } }, 50); });
+  await new Promise(res => { const t = setInterval(() => { const d = vid.duration || 5; if (vid.ended || (clipT.ok && vid.currentTime >= d - .06) || (!clipT.ok && vt() > 7)) { clearInterval(t); res(); } }, 40); });
+  if (!clipT.ok) { shot('s0-desk-end', { k0: 1, k1: 1 }); }   // 视频没放出来：直接切到最后一帧的静帧
+  placeCall(); addEventListener('resize', placeCall);
   const pc = $('#pcall'), knob = $('#pKnob'), slide = $('#pSlide'); crop($('.pc-ava'), 'char-jo', .2, .3, .24);
   pc.classList.add('on', 'ring'); mark('call');
   let ringing = true;
@@ -251,8 +291,9 @@ async function sceneCall() {
   await new Promise(res => {
     let x0 = 0, dx = 0, on = false;
     const max = () => slide.clientWidth - knob.clientWidth - 2;
-    const down = e => { on = true; x0 = e.clientX; dx = 0; knob.classList.add('drag'); knob.classList.remove('back'); };
-    const move = e => { if (!on) return; dx = Math.min(Math.max(e.clientX - x0, 0), max()); knob.style.transform = `translateX(${dx}px)`; };
+    let sc = 1;   // 来电界面是按 600px 宽做的再缩放贴进视频，手指移动的距离要换算回来
+    const down = e => { on = true; x0 = e.clientX; dx = 0; sc = slide.getBoundingClientRect().width / slide.clientWidth || 1; knob.classList.add('drag'); knob.classList.remove('back'); };
+    const move = e => { if (!on) return; dx = Math.min(Math.max((e.clientX - x0) / sc, 0), max()); knob.style.transform = `translateX(${dx}px)`; };
     const up = () => {
       if (!on) return; on = false;
       if (dx > max() * .7) {
@@ -268,7 +309,7 @@ async function sceneCall() {
   });
   ringing = false; clearInterval(iv); pc.classList.remove('ring'); A.click(); mark('answer');
   try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
-  await sleep(250); pc.classList.remove('on');
+  await sleep(250); pc.classList.remove('on'); removeEventListener('resize', placeCall);
 }
 
 /* ---------- 2. Jo 在车里 ---------- */
