@@ -53,7 +53,7 @@
           "who": "Jo",
           "text": "Marisol Tower, Collins Avenue. The penthouse.",
           "zh": "马里索尔大厦，柯林斯大道。顶层。",
-          "situation": "她抬眼看了一下楼顶。整栋楼停电，只有顶层亮着。"
+          "situation": "她抬眼看了一下楼顶。整栋楼灯还亮着，顶层窗边能看到警察的影子。"
         },
         {
           "who": "Jo",
@@ -75,14 +75,14 @@
       "id": "V2",
       "kind": "video",
       "title": "雨夜大楼",
-      "status": "已出片",
+      "status": "要重出",
       "dur": 4,
-      "scene": "Jo 发来的照片动起来：雨夜里镜头慢慢往上推，推向只有顶层亮灯的白色大楼。楼下三辆警车闪灯，警戒带。",
+      "scene": "Jo 发来的照片动起来：雨夜里镜头慢慢往上推，推向灯火通明的白色大楼，顶层窗边有警察走动的影子。楼下三辆警车闪灯，警戒带，一名警员守在大门口。",
       "camera": "手机拍的手持感，慢慢上摇。",
       "sound": "大雨、大风、警笛、远处雷声。",
       "firstFrame": "img/s2-tower.jpg",
       "video": "vid/v2-tower.mp4",
-      "notes": "",
+      "notes": "12-08 逻辑修复：原图和视频里大楼已经停电，只剩顶层亮着。停电要等到进客厅以后，所以大楼要整栋亮着，s2 图和 V2 视频都要重出。",
       "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: a photo taken on a phone from the street, looking up at a slender luxury white residential tower of about 32 floors on Collins Avenue, Miami Beach, glass balconies, top-floor penthouse windows lit while the rest of the tower is mostly dark from a storm power cut. Palm trees bending in the wind, heavy rain, three police cruisers with flashing red and blue lights at the entrance, yellow police tape. Raindrops on the lens, slight motion blur, like a real phone snapshot. No readable text or signs.",
       "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. A handheld phone shot from the street at night in a tropical storm, slowly tilting and pushing up toward the top of the white luxury tower where the penthouse windows are lit. Palm trees bend in the wind, heavy rain falls, police lights at the entrance flash red and blue. The police tape is plain yellow with no writing. Raindrops on the lens. No people move in the frame. Sound: heavy rain and wind, police sirens nearby, thunder in the distance. No voices.",
       "lines": []
@@ -90,23 +90,29 @@
     {
       "id": "V3",
       "kind": "video",
-      "title": "电梯门开，Ruby 冲来，手电照到珍珠",
-      "status": "要重出",
+      "title": "电梯门开，警员拦不住 Ruby，她看到珍珠",
+      "status": "待推敲",
       "dur": 8,
-      "scene": "电梯门在镜头前真的滑开（不再用网页画的假门）。Ruby 从公寓门口冲来喊救命。Jo 的手电往地上一照，照到她光脚旁散落的断珍珠。她一下不哭了，盯着珍珠。这一眼接上下一段：她蹲下想偷偷捡走。",
-      "camera": "第一人称，从电梯里走出。首帧：关着的电梯门（s3a）。尾帧：Ruby 低头看珍珠（s3c）。Wan 首尾帧一次出 8 秒。",
-      "sound": "电梯门声、她的哭喊、光脚和高跟鞋踩大理石、大雨、手电咔哒一声，然后只剩雨声。",
+      "scene": "00:40，你坐电梯到 32 楼。警员 00:16 就到了，已经把 Ruby 请出公寓，带到走廊。楼里灯都亮着。电梯门一开：公寓门口拉着警戒带，一名警员守门；另一名警员扶着 Ruby 的胳膊。Ruby 看到新来的警探，甩开警员冲过来，抓住你的袖子求你。你的视线往下一落：她光脚旁边，散着几颗断掉的珍珠，在顶灯下发亮，还有几颗一路掉回公寓门口。她的哭声一下停了，盯着珍珠。",
+      "camera": "第一人称，从电梯里慢慢走出一步。首帧：关着的电梯门。尾帧：Ruby 低头看珍珠，警员在她身后伸着手。整段灯光正常，没有手电，没有应急灯。",
+      "sound": "电梯门声，警员喊 \"Ma'am!\"，她的哭喊，光脚和高跟鞋踩大理石，窗外大雨；最后只剩雨声。",
       "firstFrame": "img/s3a-doors-closed.jpg",
       "video": "vid/v3-ruby-elevator.mp4",
-      "notes": "用户 12-08：电梯像拼的、品质差；嘶吼和下一段没关联。改法：门开做进视频里；结尾加手电照到珍珠，给\"去捡珍珠\"一个理由。珍珠是她和 Dean 扭打时扯断的，她想藏起来。",
+      "notes": "12-08 逻辑修复：① 警员先到现场，Ruby 是从警员手里挣出来的；② 还没停电，去掉手电，珍珠靠顶灯反光被看到。",
       "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: first-person point of view from inside an elevator as the brushed-steel doors slide open onto a dim luxury 32nd-floor corridor lit only by emergency lights. Ruby Lane (exactly the 24-year-old woman in the attached reference sheet, same young face: auburn curls, freckles, red satin slip dress, smudged mascara; her hair and shoulders are damp from the storm outside, but the corridor itself is dry indoors — NO rain falling inside, rain only visible on the windows) rushes toward the camera, crying, one hand reaching toward the lens, wearing only one red stiletto, the other foot bare. Behind her, at the end of the corridor, the penthouse double door is ajar with yellow police tape and a uniformed officer's silhouette. Slight motion blur on her, sharp eyes.",
-      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame and image 2 is the last frame; move naturally from one to the other in one continuous take. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music.\nFirst-person point of view from inside a luxury elevator. 0-1.5s: the closed brushed-steel doors slide open sideways with a soft mechanical hum, revealing a dim corridor lit by emergency lights. 1.5-5s: the young woman in the red satin slip dress, one red stiletto and one bare foot, runs out of the far penthouse door straight toward the camera, crying, her hand reaching for the lens. She cries out in a panicked, breaking young American English voice: \"Help me! Somebody broke in!\" then, sobbing: \"He shot Dean! He shot him!\" 5-8s: a hard white flashlight beam from behind the camera snaps down onto the marble floor beside her bare foot and finds scattered white pearls from a broken necklace. She stops dead, her sob cuts off, her head drops and she stares at the pearls in fear. Her face stays exactly the same woman throughout. The officer far behind stands completely still; the police tape is plain yellow with no letters. Rain only on the windows; the corridor is dry. The camera steps out of the elevator slowly, handheld.\nSound: elevator doors hum, her voice, her uneven steps on marble, heavy rain against glass, the click of a flashlight, then a sudden silence with only rain.",
+      "videoPrompt": "",
       "lines": [
         {
+          "who": "Officer",
+          "text": "Ma'am! Ma'am, stay back!",
+          "zh": "女士！女士，退后！",
+          "situation": "电梯门一开，扶着 Ruby 的警员没拉住她。"
+        },
+        {
           "who": "Ruby",
-          "text": "Help me! Somebody broke in—",
-          "zh": "救命！有人闯进来了——",
-          "situation": "门一开，她就冲过来，伸手抓向你。"
+          "text": "You're the detective? Please— somebody broke in!",
+          "zh": "你是警探？求你了——有人闯进来了！",
+          "situation": "她冲到你面前，抓住你的袖子。她一直在等一个能做主的人。"
         },
         {
           "who": "Ruby",
@@ -118,7 +124,7 @@
           "who": "—",
           "text": "(silence)",
           "zh": "（突然安静）",
-          "situation": "手电照到她脚边的断珍珠。她的哭声一下停了，盯着珍珠。"
+          "situation": "你低头，看到她脚边断掉的珍珠在发亮。她的哭声一下停了。"
         }
       ]
     },
@@ -126,14 +132,14 @@
       "id": "V4",
       "kind": "video",
       "title": "她伸手捡珍珠",
-      "status": "已出片",
+      "status": "要重出",
       "dur": 4,
-      "scene": "慢动作。门口大理石地上散着断掉的珍珠项链。Ruby 蹲下，伸手去捡。只有她的手和最近的珍珠是清楚的。",
+      "scene": "慢动作。走廊大理石地上，顶灯下散着断掉的珍珠。Ruby 蹲下，伸手去捡。只有她的手和最近的珍珠是清楚的。后面虚着警员的腿。",
       "camera": "低机位特写，固定不动。正放 + 倒放循环，等玩家点。",
       "sound": "心跳、闷住的雨声。（视频没有声轨，心跳是网页做的）",
       "firstFrame": "img/s3b-ruby-hand.jpg",
       "video": "vid/v4-ruby-hand.mp4",
-      "notes": "",
+      "notes": "12-08 逻辑修复：原图有手电光，那时还没停电。s3b 图和 V4 视频都要重出。",
       "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: low close-up on a polished marble floor of a dim luxury apartment entrance. Ruby Lane (the 24-year-old woman in the attached reference sheet, same young face: red satin dress, auburn curls, freckles) crouches and reaches out her hand toward a few loose white pearls from a broken necklace on the floor. Extremely shallow depth of field: ONLY her reaching hand and the nearest pearl are in sharp focus, her tear-streaked face behind is softly out of focus. A beam of flashlight light rakes across the floor. Tense, frozen moment, like a slow-motion film frame.",
       "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. Extreme slow motion, like a high-speed camera. Low close-up on the marble floor: the young woman's hand slowly, slowly reaches toward the loose white pearls on the floor, fingers trembling slightly, the nearest pearl rolls a tiny bit. Only the hand and nearest pearl are in sharp focus; her face behind stays soft and blurred. The flashlight beam on the floor flickers subtly. The camera is locked off and does not move. The motion is very small and continuous. Sound: a slow, deep heartbeat, muffled rain. No voices.",
       "lines": []
@@ -155,13 +161,13 @@
           "who": "Jo",
           "text": "Good. Nobody touches anything.",
           "zh": "很好。谁都别碰东西。",
-          "situation": "Jo 从你身后走进门，手电照进客厅。"
+          "situation": "Jo 从公寓门口走出来，她比你先到。"
         },
         {
           "who": "Jo",
           "text": "Don't touch that!",
           "zh": "别碰！",
-          "situation": "（玩家没点）Jo 在门口大喊。Ruby 的手停在珍珠上面。"
+          "situation": "（玩家没点）Jo 从公寓门口大喊。Ruby 的手停在珍珠上面。"
         }
       ]
     },
@@ -169,14 +175,14 @@
       "id": "P4",
       "kind": "play",
       "title": "搜证一：停电的客厅",
-      "scene": "客厅停电，一片黑，只有 Jo 的手电。玩家拖动手电，点到线索就拍照。",
+      "scene": "你和 Jo 跨过警戒带走进客厅。窗外一声炸雷，灯闪了三下，整栋楼停电。Jo 打开手电。玩家拖动手电，点到线索就拍照。",
       "notes": "这一轮：泥靴印、珍珠、带口红的香槟杯。",
       "lines": [
         {
           "who": "Jo",
           "text": "Look first.",
           "zh": "先看。",
-          "situation": "停电了。Jo 把手电递给你，自己站在门口。"
+          "situation": "灯刚灭。Jo 把手电递给你，自己站在门口。"
         }
       ]
     },
