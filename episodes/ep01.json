@@ -90,29 +90,35 @@
     {
       "id": "V3",
       "kind": "video",
-      "title": "电梯门开，Ruby",
-      "status": "已出片",
-      "dur": 5,
-      "scene": "顶层电梯门打开。Ruby 穿红色缎面裙，只穿了一只红高跟鞋，哭着冲向镜头，伸手要抓你。走廊尽头警察守着警戒带，不动。",
-      "camera": "第一视角，手持，她冲到面前时往后退半步。",
-      "sound": "Ruby 的哭喊、一只高跟鞋踩大理石、大雨打玻璃、远雷。",
-      "firstFrame": "img/s3-ruby-elevator.jpg",
+      "title": "电梯门开，Ruby 冲来，手电照到珍珠",
+      "status": "要重出",
+      "dur": 8,
+      "scene": "电梯门在镜头前真的滑开（不再用网页画的假门）。Ruby 从公寓门口冲来喊救命。Jo 的手电往地上一照，照到她光脚旁散落的断珍珠。她一下不哭了，盯着珍珠。这一眼接上下一段：她蹲下想偷偷捡走。",
+      "camera": "第一人称，从电梯里走出。首帧：关着的电梯门（s3a）。尾帧：Ruby 低头看珍珠（s3c）。Wan 首尾帧一次出 8 秒。",
+      "sound": "电梯门声、她的哭喊、光脚和高跟鞋踩大理石、大雨、手电咔哒一声，然后只剩雨声。",
+      "firstFrame": "img/s3a-doors-closed.jpg",
       "video": "vid/v3-ruby-elevator.mp4",
-      "notes": "警戒带上不要有字（出过乱码）。",
+      "notes": "用户 12-08：电梯像拼的、品质差；嘶吼和下一段没关联。改法：门开做进视频里；结尾加手电照到珍珠，给\"去捡珍珠\"一个理由。珍珠是她和 Dean 扭打时扯断的，她想藏起来。",
       "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: first-person point of view from inside an elevator as the brushed-steel doors slide open onto a dim luxury 32nd-floor corridor lit only by emergency lights. Ruby Lane (exactly the 24-year-old woman in the attached reference sheet, same young face: auburn curls, freckles, red satin slip dress, smudged mascara; her hair and shoulders are damp from the storm outside, but the corridor itself is dry indoors — NO rain falling inside, rain only visible on the windows) rushes toward the camera, crying, one hand reaching toward the lens, wearing only one red stiletto, the other foot bare. Behind her, at the end of the corridor, the penthouse double door is ajar with yellow police tape and a uniformed officer's silhouette. Slight motion blur on her, sharp eyes.",
-      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. First-person point of view in a dim luxury apartment corridor at night. The young woman in the red satin slip dress, wearing only one red stiletto, runs toward the camera, crying, her hand reaching toward the lens. Her auburn curls bounce, her mascara has run. Far behind her, the police officer stays at the far end of the corridor, small in the distance, standing guard without moving; he never comes closer. The camera stays close on her face and shoulders so the background is soft and out of focus; any barrier tape is only a blurry plain yellow stripe with nothing written on it. Rain streaks down the windows; the corridor itself is dry. Handheld camera, a slight step back as she reaches it. She cries out in a panicked, breaking young American English voice: \"Help me! Somebody broke in!\" then, sobbing: \"He shot Dean! He shot him!\" Sound: her voice, her uneven steps on marble, heavy rain against glass, distant thunder.",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame and image 2 is the last frame; move naturally from one to the other in one continuous take. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music.\nFirst-person point of view from inside a luxury elevator. 0-1.5s: the closed brushed-steel doors slide open sideways with a soft mechanical hum, revealing a dim corridor lit by emergency lights. 1.5-5s: the young woman in the red satin slip dress, one red stiletto and one bare foot, runs out of the far penthouse door straight toward the camera, crying, her hand reaching for the lens. She cries out in a panicked, breaking young American English voice: \"Help me! Somebody broke in!\" then, sobbing: \"He shot Dean! He shot him!\" 5-8s: a hard white flashlight beam from behind the camera snaps down onto the marble floor beside her bare foot and finds scattered white pearls from a broken necklace. She stops dead, her sob cuts off, her head drops and she stares at the pearls in fear. Her face stays exactly the same woman throughout. The officer far behind stands completely still; the police tape is plain yellow with no letters. Rain only on the windows; the corridor is dry. The camera steps out of the elevator slowly, handheld.\nSound: elevator doors hum, her voice, her uneven steps on marble, heavy rain against glass, the click of a flashlight, then a sudden silence with only rain.",
       "lines": [
         {
           "who": "Ruby",
           "text": "Help me! Somebody broke in—",
-          "zh": "救救我！有人闯进来了——",
-          "situation": "电梯门一开，她光着一只脚冲过来，伸手抓向你。"
+          "zh": "救命！有人闯进来了——",
+          "situation": "门一开，她就冲过来，伸手抓向你。"
         },
         {
           "who": "Ruby",
           "text": "He shot Dean! He shot him!",
-          "zh": "他开枪打了 Dean！他打死了他！",
-          "situation": "她哭到喘不上气，眼妆花了。可她的眼睛一直在看你的反应。"
+          "zh": "他开枪打了 Dean！他打死他了！",
+          "situation": "她哭着喊，眼睛不敢看你。"
+        },
+        {
+          "who": "—",
+          "text": "(silence)",
+          "zh": "（突然安静）",
+          "situation": "手电照到她脚边的断珍珠。她的哭声一下停了，盯着珍珠。"
         }
       ]
     },
