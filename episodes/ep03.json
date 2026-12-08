@@ -1,0 +1,48 @@
+{
+  "id": "ep03",
+  "no": 3,
+  "title": "夜店后台",
+  "logline": "直播主 Sunny Mae 替 Ruby 哭，全网同情。玩家去夜店查对手歌手 Vera。",
+  "shots": [
+    {
+      "id": "V1",
+      "kind": "video",
+      "title": "开场：直播间",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Sunny Mae 直播：可怜的 Ruby！弹幕刷屏。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    },
+    {
+      "id": "P1",
+      "kind": "play",
+      "title": "找物 + 审问",
+      "scene": "在 Vera 的化妆间找线索，审问 Vera（选问题）。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "title": "结尾：直播间骂警察",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "查明赌场筹码是 Dean 自己的，Vera 有不在场证明。直播间开始骂警察。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    }
+  ]
+}

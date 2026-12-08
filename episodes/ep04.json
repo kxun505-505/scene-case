@@ -1,0 +1,48 @@
+{
+  "id": "ep04",
+  "no": 4,
+  "title": "时间线",
+  "logline": "把刷卡记录、手表心跳、短信、雪茄排成时间线，Walter 的话对不上。",
+  "shots": [
+    {
+      "id": "V1",
+      "kind": "video",
+      "title": "开场：审讯室",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Walter 在审讯室发抖。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    },
+    {
+      "id": "P1",
+      "kind": "play",
+      "title": "推理：拖时间轴",
+      "scene": "把刷卡记录、手表心跳、短信、雪茄拖到时间轴上，找出 Walter 的话哪里不对。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "title": "结尾：Walter 崩溃",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Walter：我 12 点才到。是她打电话叫我来的。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    }
+  ]
+}

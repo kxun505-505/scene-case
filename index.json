@@ -1,0 +1,31 @@
+{
+  "title": "SCENE CASE · 案件 01 RED HEEL",
+  "characters": "characters.json",
+  "episodes": [
+    {
+      "file": "episodes/ep01.json",
+      "no": 1,
+      "title": "顶层公寓"
+    },
+    {
+      "file": "episodes/ep02.json",
+      "no": 2,
+      "title": "证物分析"
+    },
+    {
+      "file": "episodes/ep03.json",
+      "no": 3,
+      "title": "夜店后台"
+    },
+    {
+      "file": "episodes/ep04.json",
+      "no": 4,
+      "title": "时间线"
+    },
+    {
+      "file": "episodes/ep05.json",
+      "no": 5,
+      "title": "抓凶手（困难）"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ep02",
+  "no": 2,
+  "title": "证物分析",
+  "logline": "回到警局分析证物。网红律师 Victor 赶到，Walter 不再开口。",
+  "shots": [
+    {
+      "id": "V1",
+      "kind": "video",
+      "title": "开场：警局走廊",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Jo 拿着证物袋：一个会计，枪法这么准？",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    },
+    {
+      "id": "P1",
+      "kind": "play",
+      "title": "分析小游戏 3 个",
+      "scene": "拼手机碎屏、比对口红色号、看保险箱有没有撬痕。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "title": "结尾：律师进门",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Victor 西装笔挺推门进来：我的当事人不再说话。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "ep01",
+  "no": 1,
+  "title": "顶层公寓",
+  "logline": "暴风雨夜，夜店老板 Dean 死在自己的顶层公寓。女友 Ruby 说有小偷，丈夫 Walter 冲进来认罪。玩家第一次出现场，用线索看出 Walter 是后来才到的，矛头转向 Ruby。",
+  "shots": [
+    {
+      "id": "V0",
+      "kind": "video",
+      "title": "夜班来电",
+      "status": "已出片",
+      "dur": 4,
+      "scene": "午夜，迈阿密警局凶案组。主角一个人值夜班，桌上手机震动亮屏。",
+      "camera": "第一视角，低头看桌面。手伸进画面拿起手机举到面前。",
+      "sound": "手机在桌上震、大雨、空办公室的嗡嗡声。",
+      "firstFrame": "img/s0-desk.jpg",
+      "video": "vid/v0-desk.mp4",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: a big-city police station, homicide detectives' bullpen, late August 2026, just after midnight, a tropical storm outside. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill through rainy windows, slight film grain, 35mm lens look.\nShot: first-person point of view of a male detective on the night shift, sitting at a cluttered metal desk, looking down at the desk. Only his own hands and forearms are visible at the bottom of the frame (a man's hands, rolled-up light-grey shirt sleeves, a plain steel wristwatch), one hand resting near a paper cup of coffee.\nIt must be obvious at first glance that this is a police station: on the desk, clearly visible and lit by the desk lamp, a gold police detective badge in an open black leather wallet (a generic shield design, no real department name or seal), a pair of steel handcuffs, and a dark wooden desk nameplate facing the camera that reads exactly \"DET. HOMICIDE\" in clean white capital letters (the only readable text in the image). Behind, out of focus: other empty detective desks, a cork board with pinned photos and red string, and a wall of tall windows.\nOutside the windows: heavy tropical rain pouring down, thick water streaks running down the glass, raindrops beading on the window, blurry pink and cyan neon city lights and palm silhouettes behind the rain.\nIn the center of the desk: a black smartphone lying face up, its screen glowing bright and blank white-blue (no text, no icons, no UI on the screen), the light from the screen falling on the case folders. Quiet, tired, late-night mood. No logos.",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. First-person point of view of a detective at a night-shift desk in a dark police bullpen. The smartphone lying face up on the desk buzzes: it vibrates against the metal desk and its blank screen pulses brighter. After a moment the detective's right hand leaves the coffee cup, reaches in, picks the phone up and lifts it toward the camera until the glowing blank screen fills most of the frame. The phone screen stays plain glowing white-blue with nothing on it. The rest of the office stays still and empty. Sound: the phone's vibration buzzing on the metal desk, heavy rain on the windows, the quiet hum of an empty office at night. No voices.",
+      "lines": []
+    },
+    {
+      "id": "P1",
+      "kind": "play",
+      "title": "滑动接听",
+      "scene": "全屏来电界面：Jo 的头像、\"Det. Jo Reyes\"、\"Miami Beach PD · mobile\"。玩家滑动接听。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V1",
+      "kind": "video",
+      "title": "Jo 在车里",
+      "status": "已出片",
+      "dur": 8,
+      "scene": "Jo 坐在停在楼下的车里，手机贴着耳朵，看着镜头说话。车窗外大雨、警灯。",
+      "camera": "中近景，平视，几乎不动。",
+      "sound": "Jo 的声音、雨打车顶、雨刷、远处警笛。",
+      "firstFrame": "img/s1-jo-car.jpg",
+      "video": "vid/v1-jo-car.mp4",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: Detective Jo Reyes (exactly the woman in the attached reference sheet: same face, scar through left eyebrow, same leather jacket) sits in the driver's seat of an unmarked dark sedan parked at the curb, holding a phone at her ear with one hand, looking straight into the camera lens as if talking to the viewer. Rain streams down the windshield behind her, red and blue police lights blur through the wet glass, dashboard glow lights her face from below. Medium close-up, eye level. Her expression: tired, serious, \"we've got a body\".",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. Medium close-up. Detective Jo Reyes, the 40-year-old Latina woman in the leather jacket, sits in the driver's seat of a parked car, holding the phone to her ear and speaking straight into the camera lens as if to the viewer on a phone call. Calm, tired, serious, a hint of dry humor. Small natural head movements only; the camera stays almost still. Rain streams down the windshield behind her, red and blue police lights pulse through the wet glass, wipers sweep once. She speaks slowly in a low, husky American English voice with a slight Latina accent, with short pauses between the lines: \"Sorry to wake you. We have a body.\" ... \"Marisol Tower, Collins Avenue. The penthouse.\" ... \"Sending you a photo.\" Sound: her voice, heavy rain on the car roof, wipers, a distant police siren.",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "Sorry to wake you. We have a body.",
+          "zh": "抱歉吵醒你。出命案了。",
+          "situation": "Jo 刚到现场楼下。"
+        },
+        {
+          "who": "Jo",
+          "text": "Marisol Tower, Collins Avenue. The penthouse.",
+          "zh": "马里索尔大厦，柯林斯大道。顶层。",
+          "situation": "她抬眼看了一下楼顶。整栋楼停电，只有顶层亮着。"
+        },
+        {
+          "who": "Jo",
+          "text": "Sending you a photo.",
+          "zh": "给你发张照片。",
+          "situation": "她把手机从耳边拿下来，按了一下。"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "play",
+      "title": "点开照片",
+      "scene": "Jo 的照片从屏幕顶部弹下来（系统通知样式）。玩家点它。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "title": "雨夜大楼",
+      "status": "已出片",
+      "dur": 4,
+      "scene": "Jo 发来的照片动起来：雨夜里镜头慢慢往上推，推向只有顶层亮灯的白色大楼。楼下三辆警车闪灯，警戒带。",
+      "camera": "手机拍的手持感，慢慢上摇。",
+      "sound": "大雨、大风、警笛、远处雷声。",
+      "firstFrame": "img/s2-tower.jpg",
+      "video": "vid/v2-tower.mp4",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: a photo taken on a phone from the street, looking up at a slender luxury white residential tower of about 32 floors on Collins Avenue, Miami Beach, glass balconies, top-floor penthouse windows lit while the rest of the tower is mostly dark from a storm power cut. Palm trees bending in the wind, heavy rain, three police cruisers with flashing red and blue lights at the entrance, yellow police tape. Raindrops on the lens, slight motion blur, like a real phone snapshot. No readable text or signs.",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. A handheld phone shot from the street at night in a tropical storm, slowly tilting and pushing up toward the top of the white luxury tower where the penthouse windows are lit. Palm trees bend in the wind, heavy rain falls, police lights at the entrance flash red and blue. The police tape is plain yellow with no writing. Raindrops on the lens. No people move in the frame. Sound: heavy rain and wind, police sirens nearby, thunder in the distance. No voices.",
+      "lines": []
+    },
+    {
+      "id": "V3",
+      "kind": "video",
+      "title": "电梯门开，Ruby",
+      "status": "已出片",
+      "dur": 5,
+      "scene": "顶层电梯门打开。Ruby 穿红色缎面裙，只穿了一只红高跟鞋，哭着冲向镜头，伸手要抓你。走廊尽头警察守着警戒带，不动。",
+      "camera": "第一视角，手持，她冲到面前时往后退半步。",
+      "sound": "Ruby 的哭喊、一只高跟鞋踩大理石、大雨打玻璃、远雷。",
+      "firstFrame": "img/s3-ruby-elevator.jpg",
+      "video": "vid/v3-ruby-elevator.mp4",
+      "notes": "警戒带上不要有字（出过乱码）。",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: first-person point of view from inside an elevator as the brushed-steel doors slide open onto a dim luxury 32nd-floor corridor lit only by emergency lights. Ruby Lane (exactly the 24-year-old woman in the attached reference sheet, same young face: auburn curls, freckles, red satin slip dress, smudged mascara; her hair and shoulders are damp from the storm outside, but the corridor itself is dry indoors — NO rain falling inside, rain only visible on the windows) rushes toward the camera, crying, one hand reaching toward the lens, wearing only one red stiletto, the other foot bare. Behind her, at the end of the corridor, the penthouse double door is ajar with yellow police tape and a uniformed officer's silhouette. Slight motion blur on her, sharp eyes.",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. First-person point of view in a dim luxury apartment corridor at night. The young woman in the red satin slip dress, wearing only one red stiletto, runs toward the camera, crying, her hand reaching toward the lens. Her auburn curls bounce, her mascara has run. Far behind her, the police officer stays at the far end of the corridor, small in the distance, standing guard without moving; he never comes closer. The camera stays close on her face and shoulders so the background is soft and out of focus; any barrier tape is only a blurry plain yellow stripe with nothing written on it. Rain streaks down the windows; the corridor itself is dry. Handheld camera, a slight step back as she reaches it. She cries out in a panicked, breaking young American English voice: \"Help me! Somebody broke in!\" then, sobbing: \"He shot Dean! He shot him!\" Sound: her voice, her uneven steps on marble, heavy rain against glass, distant thunder.",
+      "lines": [
+        {
+          "who": "Ruby",
+          "text": "Help me! Somebody broke in—",
+          "zh": "救救我！有人闯进来了——",
+          "situation": "电梯门一开，她光着一只脚冲过来，伸手抓向你。"
+        },
+        {
+          "who": "Ruby",
+          "text": "He shot Dean! He shot him!",
+          "zh": "他开枪打了 Dean！他打死了他！",
+          "situation": "她哭到喘不上气，眼妆花了。可她的眼睛一直在看你的反应。"
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "kind": "video",
+      "title": "她伸手捡珍珠",
+      "status": "已出片",
+      "dur": 4,
+      "scene": "慢动作。门口大理石地上散着断掉的珍珠项链。Ruby 蹲下，伸手去捡。只有她的手和最近的珍珠是清楚的。",
+      "camera": "低机位特写，固定不动。正放 + 倒放循环，等玩家点。",
+      "sound": "心跳、闷住的雨声。（视频没有声轨，心跳是网页做的）",
+      "firstFrame": "img/s3b-ruby-hand.jpg",
+      "video": "vid/v4-ruby-hand.mp4",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: low close-up on a polished marble floor of a dim luxury apartment entrance. Ruby Lane (the 24-year-old woman in the attached reference sheet, same young face: red satin dress, auburn curls, freckles) crouches and reaches out her hand toward a few loose white pearls from a broken necklace on the floor. Extremely shallow depth of field: ONLY her reaching hand and the nearest pearl are in sharp focus, her tear-streaked face behind is softly out of focus. A beam of flashlight light rakes across the floor. Tense, frozen moment, like a slow-motion film frame.",
+      "videoPrompt": "Photorealistic live-action film shot, 35mm, natural film grain, cinematic teal-and-neon night grade. Image 1 is the first frame; keep the same framing, people and lighting. Absolutely no on-screen text, no subtitles, no captions, no logos, no watermark. No background music. Extreme slow motion, like a high-speed camera. Low close-up on the marble floor: the young woman's hand slowly, slowly reaches toward the loose white pearls on the floor, fingers trembling slightly, the nearest pearl rolls a tiny bit. Only the hand and nearest pearl are in sharp focus; her face behind stays soft and blurred. The flashlight beam on the floor flickers subtly. The camera is locked off and does not move. The motion is very small and continuous. Sound: a slow, deep heartbeat, muffled rain. No voices.",
+      "lines": []
+    },
+    {
+      "id": "P3",
+      "kind": "play",
+      "title": "拦住她的手",
+      "scene": "画面变慢、四周变暗，只有她的手是清楚的。玩家点她的手 = 拦住她。3 秒不点，Jo 会喝止她。",
+      "notes": "线索：珍珠是 Ruby 自己的（她后面却说被小偷抢了）。",
+      "lines": [
+        {
+          "who": "Ruby",
+          "text": "Okay… okay. They're my pearls.",
+          "zh": "好……好。这是我的珍珠。",
+          "situation": "（玩家点了）你按住她的手腕。她愣了一下，把手缩回去。"
+        },
+        {
+          "who": "Jo",
+          "text": "Good. Nobody touches anything.",
+          "zh": "很好。谁都别碰东西。",
+          "situation": "Jo 从你身后走进门，手电照进客厅。"
+        },
+        {
+          "who": "Jo",
+          "text": "Don't touch that!",
+          "zh": "别碰！",
+          "situation": "（玩家没点）Jo 在门口大喊。Ruby 的手停在珍珠上面。"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "kind": "play",
+      "title": "搜证一：停电的客厅",
+      "scene": "客厅停电，一片黑，只有 Jo 的手电。玩家拖动手电，点到线索就拍照。",
+      "notes": "这一轮：泥靴印、珍珠、带口红的香槟杯。",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "Look first.",
+          "zh": "先看。",
+          "situation": "停电了。Jo 把手电递给你，自己站在门口。"
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "kind": "video",
+      "title": "Walter 冲进来认罪",
+      "status": "未开始",
+      "dur": 5,
+      "scene": "Walter 浑身湿透，推开门口的警察冲进客厅。",
+      "camera": "第一视角，他冲到面前。",
+      "sound": "门撞墙、他喘气、雨声。",
+      "firstFrame": "img/s6-walter.jpg",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: first-person view from inside the penthouse living room toward its open front double door. Walter Lane (exactly the 35-year-old man in the attached reference sheet, same face, clearly mid-thirties: thin metal glasses, wet messy light-brown hair, soaked beige trench coat, loosened grey tie, mud-covered brown boots) bursts through the doorway past yellow police tape, a uniformed officer trying to hold his arm, Walter looking straight into the camera, desperate, mouth open mid-shout (\"It was me!\"). Corridor emergency lighting behind him, rain water dripping from his coat onto the marble.",
+      "videoPrompt": "",
+      "lines": [
+        {
+          "who": "Walter",
+          "text": "It was me! I shot him!",
+          "zh": "是我！是我开的枪！",
+          "situation": "他一进门就喊，眼镜歪了，一直不看 Ruby。"
+        },
+        {
+          "who": "Walter",
+          "text": "He was a burglar — I swear!",
+          "zh": "他是小偷——我发誓！",
+          "situation": "声音在抖。鞋上的泥还在往地上滴。"
+        }
+      ]
+    },
+    {
+      "id": "V6",
+      "kind": "video",
+      "title": "泥靴慢动作",
+      "status": "未开始",
+      "dur": 4,
+      "scene": "慢动作，Walter 的泥靴踩在白地毯上。",
+      "camera": "低机位，固定。正放 + 倒放循环，等玩家点。",
+      "sound": "心跳。",
+      "firstFrame": "img/s6-walter.jpg",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    },
+    {
+      "id": "P5",
+      "kind": "play",
+      "title": "看他的靴子",
+      "scene": "玩家点 Walter 的泥靴，和门口的泥鞋印对上。",
+      "notes": "线索：泥还是湿的 → 他刚到。",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "Same boots. And the mud is still wet.",
+          "zh": "同一双靴子。泥还是湿的。",
+          "situation": "Jo 蹲下，用笔尖碰了一下鞋印。"
+        },
+        {
+          "who": "Jo",
+          "text": "You just walked in, Mr. Lane.",
+          "zh": "你是刚进来的，Lane 先生。",
+          "situation": "她站起来，看着 Walter 的眼睛。"
+        },
+        {
+          "who": "Walter",
+          "text": "I… I…",
+          "zh": "我……我……",
+          "situation": "他张着嘴，说不出话。"
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "kind": "play",
+      "title": "搜证二",
+      "scene": "再找 3 件：碎屏手机、沙发下的红高跟鞋、窗帘边的弹壳。",
+      "notes": "",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "Bag it all. Let's see what the phone says.",
+          "zh": "全部装袋。看看手机里有什么。",
+          "situation": "线索找齐，Jo 把证物袋递给你。"
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "kind": "play",
+      "title": "拼手机碎屏",
+      "scene": "把碎屏拼回去，看到 23:41 Dean 发给 Ruby 的分手短信。",
+      "notes": "线索：动机。",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "23:41. Eleven minutes before his heart stopped.",
+          "zh": "23:41。他心跳停之前 11 分钟。",
+          "situation": "屏幕亮起，Jo 在你肩后看着。"
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "kind": "play",
+      "title": "案情板",
+      "scene": "把证物拖到 Ruby 或 Walter 的照片上。拖错了 Jo 会说 Look again。",
+      "notes": "",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "The mud is his.",
+          "zh": "泥是他的。",
+          "situation": "泥靴印自动钉到 Walter 下面，做示范。"
+        },
+        {
+          "who": "Jo",
+          "text": "Look again.",
+          "zh": "再看看。",
+          "situation": "（拖错时）"
+        }
+      ]
+    },
+    {
+      "id": "V7",
+      "kind": "video",
+      "title": "案情板结尾",
+      "status": "未开始",
+      "dur": 6,
+      "scene": "证物全钉在 Ruby 照片下面。红线连起来。",
+      "camera": "慢慢推向 Ruby 的照片。",
+      "sound": "雨声、一声闷雷。",
+      "firstFrame": "img/s8-board.jpg",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "Format: vertical portrait 9:16 for a phone screen. Setting: Miami Beach, late August 2026, around midnight, a tropical storm with heavy rain. Cinematic color grade shared by every shot of this series: deep teal shadows, warm practical lights, pink and cyan neon spill, slight film grain, 35mm lens look.\nShot: front-on view of an empty large cork investigation board on the wall of a dim police homicide office at night, a few loose red push pins and a spool of red string, a couple of blank index cards pinned at the edges, a desk lamp throwing warm light across the cork from the lower left, rain-streaked window reflections. The center of the board is EMPTY (no photos, no writing) so photos can be added later. No readable text.",
+      "videoPrompt": "",
+      "lines": [
+        {
+          "who": "Jo",
+          "text": "Her shoe. Her glass. Her pearls.",
+          "zh": "她的鞋。她的杯子。她的珍珠。",
+          "situation": "Jo 一个一个点着证物。"
+        },
+        {
+          "who": "Jo",
+          "text": "She wasn't running from a burglar.",
+          "zh": "她不是在躲小偷。",
+          "situation": "她转身看向窗外，雨还在下。"
+        }
+      ]
+    }
+  ]
+}

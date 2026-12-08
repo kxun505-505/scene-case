@@ -1,0 +1,48 @@
+{
+  "id": "ep05",
+  "no": 5,
+  "title": "抓凶手（困难）",
+  "logline": "指认凶手。抓对了，可 Ruby 在镜头前赢了同情。",
+  "shots": [
+    {
+      "id": "V1",
+      "kind": "video",
+      "title": "开场：拘留室",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "Ruby 补口红，对着镜子笑。",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    },
+    {
+      "id": "P1",
+      "kind": "play",
+      "title": "指认",
+      "scene": "选凶手 + 动机、时机、凶器各 1 条证据。选错有 2 次机会。",
+      "notes": "",
+      "lines": []
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "title": "结尾：闪光灯",
+      "status": "未开始",
+      "dur": 8,
+      "scene": "警察给 Ruby 戴手铐，她对着闪光灯微笑。Victor 对记者宣布：她怀孕了。→ 案件 02：审判",
+      "camera": "",
+      "sound": "",
+      "firstFrame": "",
+      "video": "",
+      "notes": "",
+      "imagePrompt": "",
+      "videoPrompt": "",
+      "lines": []
+    }
+  ]
+}
