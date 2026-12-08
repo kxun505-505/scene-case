@@ -179,10 +179,22 @@
       "notes": "这一轮：泥靴印、珍珠、带口红的香槟杯。",
       "lines": [
         {
+          "who": "Officer",
+          "text": "You gotta be kidding me. Now?",
+          "zh": "开什么玩笑，偏偏这时候停电？",
+          "situation": "灯闪三下灭了。守门的警员在黑里骂了一句。"
+        },
+        {
+          "who": "Officer",
+          "text": "Dispatch, we lost power at Marisol. Get maintenance on the backup lights.",
+          "zh": "总台，Marisol 大楼停电了。叫物业把备用灯打开。",
+          "situation": "他按着肩上的对讲机喊。"
+        },
+        {
           "who": "Jo",
           "text": "Look first.",
           "zh": "先看。",
-          "situation": "灯刚灭。Jo 把手电递给你，自己站在门口。"
+          "situation": "Jo 把手电递给你，自己站在门口。"
         }
       ]
     },
