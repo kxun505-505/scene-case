@@ -531,41 +531,43 @@ async function scenePhone() {
   });
 }
 
-/* ---------- 9. 案情板：Jo 先钉一张，其余玩家拖 ---------- */
+/* ---------- 9. 案情板：证据都指向 Walter，Jo 结案；只有玩家把 Ruby 的东西钉到她身上 ---------- */
 async function sceneBoard() {
   const st = $('#boardStage'); show('board'); fit(st); A.rain(.05);
   await sleep(60); cropAll(st);
   const ev = $('#evid'); ev.innerHTML = ''; $('#strings').innerHTML = '';
   const items = [
-    { id: 'boot', to: 'walter', x: 10, y: 60 }, { id: 'heel', to: 'ruby', x: 30, y: 61 },
-    { id: 'glass', to: 'ruby', x: 51, y: 60 }, { id: 'pearls', to: 'ruby', x: 71, y: 61 },
-    { id: 'msg', to: 'ruby', x: 40, y: 75 },
+    { id: 'boot', to: 'walter', x: 10, y: 60 }, { id: 'casing', to: 'walter', x: 30, y: 61 },
+    { id: 'heel', to: 'ruby', x: 51, y: 60 }, { id: 'glass', to: 'ruby', x: 71, y: 61 },
+    { id: 'pearls', to: 'ruby', x: 40, y: 75 },
   ];
   const sus = { ruby: $('#pRuby'), walter: $('#pWalter') }; const count = { ruby: 0, walter: 0 };
   items.forEach((it, i) => {
     const e = document.createElement('div'); e.className = 'ev'; e.style.left = it.x + '%'; e.style.top = it.y + '%';
     e.style.transform = `rotate(${[-5, 3, -2, 6, -3][i]}deg)`;
-    if (it.id === 'msg') e.innerHTML = '<div class="msgc"><b>Dean · 23:41</b>It\'s over. Come get your things tonight. Don\'t come back.</div>';
-    else { const c = CLUES[it.id]; e.innerHTML = `<div class="crop" data-img="s4-living" data-cx="${c.x}" data-cy="${c.y}" data-f="${c.f}"></div>`; }
+    const c = CLUES[it.id]; e.innerHTML = `<div class="crop" data-img="s4-living" data-cx="${c.x}" data-cy="${c.y}" data-f="${c.f}"></div>`;
     ev.appendChild(e); it.el = e;
   });
   cropAll(st);
-  const pinTo = it => {   // 钉到嫌犯照片下面，拉红线
+  const pinTo = it => {   // 钉到嫌犯照片下面，拉红线。Walter 是 Jo 认的实线；Ruby 是玩家自己的虚线
     const p = sus[it.to], n = count[it.to]++;
     const px = parseFloat(p.style.left), py = parseFloat(p.style.top);
-    it.el.style.left = (px + (n % 2 ? 15 : -2)) + '%'; it.el.style.top = (py + 19 + Math.floor(n / 2) * 5 + (n % 2) * 2) + '%';
+    it.el.style.left = (px + (n % 2 ? 15 : -2)) + '%'; it.el.style.top = (py + 19 + Math.floor(n / 2) * 13 + (n % 2) * 2) + '%';
     it.el.style.transform = `rotate(${n % 2 ? 5 : -4}deg) scale(.82)`; it.el.classList.add('done'); it.done = true; A.pin();
     setTimeout(() => {
       const sv = $('#strings'), r = st.getBoundingClientRect(), a = p.getBoundingClientRect(), b = it.el.getBoundingClientRect();
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       l.setAttribute('x1', a.left + a.width / 2 - r.left); l.setAttribute('y1', a.top - r.top);
-      l.setAttribute('x2', b.left + b.width / 2 - r.left); l.setAttribute('y2', b.top + 4 - r.top); sv.appendChild(l);
+      l.setAttribute('x2', b.left + b.width / 2 - r.left); l.setAttribute('y2', b.top + 4 - r.top);
+      if (it.to === 'ruby') { l.setAttribute('stroke-dasharray', '5 6'); l.style.opacity = '.7'; }
+      sv.appendChild(l);
     }, 480);
   };
   await sleep(1100);
   pinTo(items[0]); await sleep(700);   // Jo 示范：鞋印 → Walter
   aside('Jo', 'The mud is his.');
   mark('boardStart');
+  let rubyPins = 0;
   await new Promise(res => {
     items.filter(it => !it.done).forEach(it => {
       const e = it.el; let on = false, sx = 0, sy = 0, l0 = 0, t0 = 0;
@@ -580,7 +582,12 @@ async function sceneBoard() {
       const up = ev2 => {
         if (!on) return; on = false; e.classList.remove('drag'); Object.values(sus).forEach(p => p.classList.remove('hot'));
         const over = hitSus(ev2);
-        if (over === it.to) { pinTo(it); if (items.every(q => q.done)) res(); return; }
+        if (over === it.to) {
+          pinTo(it);
+          if (it.id === 'casing') aside('Jo', 'His gun. He said so himself.');
+          if (it.to === 'ruby' && ++rubyPins === 1) aside('Jo', 'Her things. She practically lived here.');   // Jo 不当回事
+          if (items.every(q => q.done)) res(); return;
+        }
         if (over) { sus[over].classList.remove('no'); void sus[over].offsetWidth; sus[over].classList.add('no'); A.softShutter(); aside('Jo', 'Look again.'); }
         e.style.left = it.x + '%'; e.style.top = it.y + '%';
       };
@@ -597,9 +604,14 @@ async function sceneBoard() {
   mark('boardDone');
   await drama(async () => {
     await sleep(700);
-    await say('Jo', 'Her shoe. Her glass. Her pearls.');
-    await say('Jo', 'She wasn\'t running from a burglar.', { hold: 1600 });
+    await say('Jo', 'His boots. His gun. His confession.');
+    await say('Jo', 'Case closed. Go home, detective.', { hold: 1400 });
   });
+  hideSub();
+  // 没有字：Jo 走了，镜头停在 Ruby 的照片上，一声心跳
+  sus.ruby.animate([{ transform: 'rotate(-2deg) scale(1)' }, { transform: 'rotate(-2deg) scale(1.08)' }], { duration: 2200, easing: 'ease-out', fill: 'forwards' });
+  sus.walter.animate([{ opacity: 1 }, { opacity: .55 }], { duration: 2200, fill: 'forwards' });
+  await sleep(900); A.heart(); await sleep(1500);
 }
 
 /* ---------- 10. 结尾 + 登录占位 ---------- */

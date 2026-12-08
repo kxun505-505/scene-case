@@ -86,11 +86,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const center = sel => p.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, sel);
   const evs = await p.$$('.ev');
   const ruby = await center('#pRuby'), walter = await center('#pWalter');
-  for (let i = 1; i < evs.length; i++) {
+  for (let i = 1; i < evs.length; i++) {   // evs[1] 弹壳 → Walter，其余 → Ruby
+    const to = i === 1 ? walter : ruby, wrong = i === 1 ? ruby : walter;
     const r = await evs[i].boundingBox();
-    if (i === 1) { await drag(r.x + r.width / 2, r.y + r.height / 2, walter[0], walter[1]); await sleep(900); }   // 先拖错一次
+    if (i === 1) { await drag(r.x + r.width / 2, r.y + r.height / 2, wrong[0], wrong[1]); await sleep(900); }   // 先拖错一次
     const r2 = await evs[i].boundingBox();
-    await drag(r2.x + r2.width / 2, r2.y + r2.height / 2, ruby[0], ruby[1]); await sleep(700);
+    await drag(r2.x + r2.width / 2, r2.y + r2.height / 2, to[0], to[1]); await sleep(700);
   }
   await markSeen('boardDone'); await sleep(1500); await shot('14-board-done');
   await scene('end'); await sleep(4200); await shot('15-login');
