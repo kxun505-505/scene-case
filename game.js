@@ -137,6 +137,7 @@ function fit(stage, pan = .5) {
   const W = app.clientWidth, H = app.clientHeight; let sw, sh;
   if (W / H > AR) { sw = W; sh = W / AR; } else { sh = H; sw = H * AR; }
   Object.assign(stage, { _w: sw, _h: sh, _x: (W - sw) * pan, _y: (H - sh) / 2, _pan: pan });
+  stage.style.setProperty('--u', sw / 100 + 'px');
   Object.assign(stage.style, { width: sw + 'px', height: sh + 'px', left: stage._x + 'px', top: stage._y + 'px' });
 }
 function crop(el, key, cx, cy, f) {
@@ -225,44 +226,49 @@ function tapAt(stage, p, timeout = 0) {
   });
 }
 
-/* ---------- 0. 夜班办公桌：手机在桌上震，手伸过去拿起来（V0）。点任意处直接拿起 ---------- */
+/* ---------- 0. 夜班办公桌：停在第一帧，手机一直震；玩家点一下，V0 带声音开播（手势里放，iOS 才肯出声） ---------- */
 async function sceneDesk() {
   show('film', { cut: true }); fit(filmStage); shot('s0-desk', { k0: 1, k1: 1 }); mark('load');
-  clip('v0-desk'); preloadClips();
-  try { navigator.vibrate && navigator.vibrate([300, 700, 300]); } catch (e) {}
-  let tapped = false; const tap = () => { tapped = true; mark('deskTap'); };
-  app.addEventListener('pointerdown', tap, { once: true });
-  await at(3.85, () => tapped);
-  app.removeEventListener('pointerdown', tap);
+  clip('v0-desk', { play: false }); preloadClips();
+  film.classList.add('buzz');
+  const vib = () => { try { navigator.vibrate && navigator.vibrate([300, 700, 300]); } catch (e) {} };
+  vib(); const iv = setInterval(vib, 1600);
+  await new Promise(res => app.addEventListener('pointerdown', res, { once: true }));
+  clearInterval(iv); film.classList.remove('buzz'); mark('deskTap');
+  try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
+  A.init(); vidSound = true; vplay();
 }
 
-/* ---------- 1. 来电 ---------- */
+/* ---------- 1. 来电：V0 播完停在最后一帧，来电界面贴进手机屏幕里，在屏幕上滑动接听 ---------- */
 async function sceneCall() {
-  show('call', { cut: cur !== 'film' }); const call = $('#call'); call.classList.add('ring'); mark('load'); vid.pause();
+  fit(filmStage);
+  await new Promise(res => { const t = setInterval(() => { if (vid.ended || vt() >= 4.95 || (!clipT.ok && vt() > 7)) { clearInterval(t); res(); } }, 50); });
+  const pc = $('#pcall'), knob = $('#pKnob'), slide = $('#pSlide'); crop($('.pc-ava'), 'char-jo', .2, .3, .24);
+  pc.classList.add('on', 'ring'); mark('call');
   let ringing = true;
   const ring = () => { if (!ringing) return; A.ring(); try { navigator.vibrate && navigator.vibrate([350, 150, 350]); } catch (e) {} };
   ring(); const iv = setInterval(ring, 1600);
-  const firstTouch = () => { A.init(); ring(); }; app.addEventListener('pointerdown', firstTouch, { once: true });
   await new Promise(res => {
-    const knob = $('#knob'), slide = $('#slide'); let x0 = 0, dx = 0, on = false, id = 0;
-    const max = () => slide.clientWidth - knob.clientWidth - 12;
-    const down = e => { on = true; id = e.pointerId; x0 = e.clientX; knob.classList.add('drag'); knob.classList.remove('back'); slide.setPointerCapture?.(id); };
+    let x0 = 0, dx = 0, on = false;
+    const max = () => slide.clientWidth - knob.clientWidth - 2;
+    const down = e => { on = true; x0 = e.clientX; dx = 0; knob.classList.add('drag'); knob.classList.remove('back'); };
     const move = e => { if (!on) return; dx = Math.min(Math.max(e.clientX - x0, 0), max()); knob.style.transform = `translateX(${dx}px)`; };
     const up = () => {
       if (!on) return; on = false;
       if (dx > max() * .7) {
-        knob.classList.add('back'); knob.style.transform = `translateX(${max()}px)`; slide.removeEventListener('pointerdown', down);
+        film.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+        knob.classList.add('back'); knob.style.transform = `translateX(${max()}px)`;
         vidSound = true; shot('s1-jo-car', { k0: 1, k1: 1 }); clip('v1-jo-car');   // 在手势里起 V1：iOS 才肯带声音放
         res(); return;
       }
       knob.classList.add('back'); knob.style.transform = ''; dx = 0;
       setTimeout(() => knob.classList.remove('drag', 'back'), 380);
     };
-    slide.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    film.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
-  ringing = false; clearInterval(iv); call.classList.remove('ring'); A.click(); mark('answer');
+  ringing = false; clearInterval(iv); pc.classList.remove('ring'); A.click(); mark('answer');
   try { navigator.vibrate && navigator.vibrate(0); } catch (e) {}
-  await sleep(250);
+  await sleep(250); pc.classList.remove('on');
 }
 
 /* ---------- 2. Jo 在车里 ---------- */
@@ -271,10 +277,10 @@ async function sceneJo() {
   if (clipT.name !== 'v1-jo-car') { shot('s1-jo-car', { k0: 1, k1: 1 }); clip('v1-jo-car'); }
   A.rain(.03);
   await drama(async () => {   // 台词时间对着 V1 里 Jo 开口的位置
-    await at(.2);  await say('Jo', 'Sorry to wake you. We have a body.', { hold: 0 });
-    await at(3.0); await say('Jo', 'Marisol Tower, Collins Avenue. The penthouse.', { hold: 0 });
-    await at(6.7); await say('Jo', 'Sending you a photo.', { hold: 0 });
-    await at(7.9);
+    await at(.4);  await say('Jo', 'Still at your desk? We have a body.', { hold: 0 });
+    await at(3.15); await say('Jo', 'Marisol Tower, Collins Avenue. The penthouse.', { hold: 0 });
+    await at(6.9); await say('Jo', 'Sending you a photo.', { hold: 0 });
+    await at(8);
   });
 }
 

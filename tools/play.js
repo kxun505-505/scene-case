@@ -38,9 +38,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const drag = async (x0, y0, x1, y1, steps = 14) => { await p.mouse.move(x0, y0); await p.mouse.down(); for (let i = 1; i <= steps; i++) { await p.mouse.move(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps); await sleep(16); } await p.mouse.up(); };
 
   await p.goto(url, { waitUntil: 'load' }); await sleep(1500); await shot('00-desk');
-  await p.waitForFunction(() => window.__scene === 'call', null, { timeout: 15000 }); await sleep(700); await shot('01-call');
-  const k = await p.locator('#knob').boundingBox();
-  await drag(k.x + 30, k.y + 30, k.x + 290, k.y + 30);
+  await p.mouse.click(195, 420); await markSeen('deskTap');                       // 点一下，V0 带声音开播
+  console.log('v0', await p.evaluate(() => ({ muted: document.querySelector('#filmVid').muted })));
+  await sleep(2500); await shot('00b-v0');
+  await markSeen('call'); await sleep(700); await shot('01-call');
+  const k = await p.locator('#pKnob').boundingBox();
+  await drag(k.x + k.width / 2, k.y + k.height / 2, k.x + k.width / 2 + 160, k.y + k.height / 2);
   await scene('jo'); await sleep(2600); await shot('02-jo');
   console.log('vid', await p.evaluate(() => ({ name: __clip.name, ok: __clip.ok, t: document.querySelector('#filmVid').currentTime.toFixed(2), muted: document.querySelector('#filmVid').muted })));
   await scene('photo'); await sleep(900); await shot('03-note');

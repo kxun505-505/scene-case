@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>SCENE CASE · 脚本</title>
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">SCENE CASE <span>脚本</span></div>
+  <nav id="tabs">
+    <button data-v="ep" class="on">剧集</button>
+    <button data-v="chars">人设</button>
+    <button data-v="hist">历史</button>
+  </nav>
+  <button class="gear" id="gear" title="设置">⚙</button>
+</header>
+<div class="eps" id="eps"></div>
+<main id="main"><p class="muted">载入中…</p></main>
+<div class="bar" id="bar">
+  <button class="ghost" id="cancel">取消</button>
+  <button class="primary" id="save">保存</button>
+</div>
+<button class="fab" id="edit">修改</button>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
