@@ -2,7 +2,7 @@
 @font-face { font-family: "CASE TYPE"; src: url(../fonts/CourierPrime-Bold.ttf) format("truetype"); font-weight: 700; }
 :root { --bg: #0d0f12; --card: #171a1f; --line: #2a2f37; --fg: #e9e6df; --mut: #8e939b; --tag: #FFD23F; --red: #ff6b6b; --grn: #5fd38d; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; padding-bottom: 96px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; padding-bottom: 40px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .muted { color: var(--mut); }
 
@@ -69,10 +69,19 @@ pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.5 ui-monospace
 .add { display: block; width: 100%; padding: 9px; margin: 10px 0; border-style: dashed; }
 .tools .del { color: var(--red); }
 
-.fab { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 6; border: 0; border-radius: 26px; padding: 12px 22px; background: var(--tag); color: #111; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
-.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: none; gap: 10px; justify-content: flex-end; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(13,15,18,.95); border-top: 1px solid var(--line); }
-body.editing .bar { display: flex; } body.editing .fab { display: none; }
+/* 每张卡片自己的「修改」和保存条 */
+.pen { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 1px 10px; font-size: 13px; color: var(--tag); flex: none; }
+.dur + .pen { margin-left: 8px; }
+.headc { display: flex; align-items: center; gap: 10px; } .headc h1 { flex: 1; }
+.char .who2 { display: flex; align-items: center; gap: 8px; } .char .who2 .pen { font-size: 13px; font-weight: 400; }
+.card.ed { border-color: var(--tag); }
+.cbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.cbar .sp { flex: 1; }
+.cbar > button:not(.primary):not(.ghost) { background: #0b0d10; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 13px; color: var(--mut); }
+.cbar .del { color: var(--red) !important; }
+.cbar .primary, .cbar .ghost { padding: 7px 14px; }
+.adds { display: flex; gap: 8px; } .adds .add { flex: 1; }
+.eps .drafting { font-style: normal; font-size: 11px; color: var(--tag); margin-left: 5px; }
 .primary { background: var(--tag); color: #111; border: 0; border-radius: 10px; padding: 9px 22px; font-weight: 700; }
 .ghost { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 18px; }
 
